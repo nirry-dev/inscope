@@ -1,0 +1,15 @@
+# Example engagement scope. One entry per line; "#" is a comment.
+# A leading "!" marks an exclusion, which is always checked first and wins.
+
+# --- in scope ---
+10.0.0.0/24                 # the internal test range
+10.10.0.5-10.10.0.50        # a carved-out range of lab hosts
+2001:db8:1::/48             # IPv6 block
+example.com                 # the apex and every subdomain
+*.staging.example.com       # staging subdomains only (not the apex)
+https://app.example.com     # a URL — its host is what counts
+
+# --- explicitly out of scope ---
+!10.0.0.1                   # the gateway: do not touch
+!10.0.0.2                   # the jump host
+!admin.example.com          # a production host inside an in-scope domain
